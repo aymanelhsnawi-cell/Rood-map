@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدليل الشامل للأمن السيبراني - تعلم من الصفر للإحتراف</title>
+    <style>
+        /* CSS Variables - Extended */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --accent-color-2: #9b59b6;
+            --accent-color-3: #1abc9c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --gradient: linear-gradient(135deg, #3498db, #2c3e50);
+            --gradient-2: linear-gradient(135deg, #9b59b6, #3498db);
+            --gradient-3: linear-gradient(135deg, #1abc9c, #3498db);
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+            --border-radius: 10px;
+            --border-radius-lg: 20px;
+        }
+
+        /* Reset and Base Styles - Extended */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--dark-color);
+            background-color: #f9f9f9;
+            overflow-x: hidden;
+            font-size: 1.05rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul, ol {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-padding {
+            padding: 6rem 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .mb-3 { margin-bottom: 3rem; }
+        .mb-4 { margin-bottom: 4rem; }
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .mt-3 { margin-top: 3rem; }
+
+        /* Header Styles - Enhanced */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-left: 0.5rem;
+            color: var(--accent-color);
+            font-size: 2.2rem;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-subtitle {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            font-weight: normal;
+        }
+
+        nav ul {
+            display: flex;
+        }
+
+        nav ul li {
+            margin: 0 0.8rem;
+            position: relative;
+        }
+
+        nav ul li a {
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul li a i {
+            margin-left: 0.3rem;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0.3rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Section - Enhanced */
+        .hero {
+            height: 100vh;
+            background: var(--gradient-2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+            background-size: cover;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 1;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: var(--transition);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+            font-size: 1.1rem;
+        }
+
+        .cta-button i {
+            margin-left: 0.7rem;
+            font-size: 1.2rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.6);
+        }
+
+        .cta-button.secondary {
+            background-color: transparent;
+            border: 2px solid white;
+            box-shadow: none;
+        }
+
+        .cta-button.secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Section Styles - Enhanced */
+        section {
+            padding: 6rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: var(--primary-color);
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--secondary-color);
+            border-radius: 3px;
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Programming Languages Section - Detailed */
+        .programming-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .category-header {
+            background: var(--gradient);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-description {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .category-body {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .language-list {
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .language-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .language-item:last-child {
+            border-bottom: none;
+        }
+
+        .language-name {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .language-name i {
+            margin-left: 0.7rem;
+            font-size: 1.3rem;
+        }
+
+        .language-difficulty {
+            display: flex;
+        }
+
+        .difficulty-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            margin-right: 5px;
+        }
+
+        .difficulty-dot.filled {
+            background: var(--secondary-color);
+        }
+
+        .use-cases {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-top: auto;
+        }
+
+        .use-cases-title {
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .use-cases-title i {
+            margin-left: 0.5rem;
+            color: var(--accent-color);
+        }
+
+        .use-cases-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .use-case-tag {
+            background: var(--light-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--dark-color);
+        }
+
+        /* Detailed Explanation Section */
+        .detailed-explanation {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+
+        .explanation-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-color);
+        }
+
+        .explanation-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-left: 1.5rem;
+        }
+
+        .explanation-title {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+        }
+
+        .explanation-content {
+            line-height: 1.8;
+        }
+
+        .explanation-content h3 {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .explanation-content h4 {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin: 1.5rem 0 0.8rem;
+        }
+
+        .explanation-content p {
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+
+        .explanation-content ul, .explanation-content ol {
+            margin: 1rem 0 1.5rem 2rem;
+        }
+
+        .explanation-content li {
+            margin-bottom: 0.7rem;
+            position: relative;
+            padding-right: 1.5rem;
+        }
+
+        .explanation-content ul li::before {
+            content: '•';
+            color: var(--secondary-color);
+            font-weight: bold;
+            position: absolute;
+            right: 0;
+        }
+
+        .explanation-content ol {
+            counter-reset: item;
+        }
+
+        .explanation-content ol li {
+            counter-increment: item;
+        }
+
+        .explanation-content ol li::before {
+            content: counter(item) ".";
+            color: var(--secondary-color);
+            font-weight: bold;
+            position: absolute;
+            right: 0;
+        }
+
+        /* Networking Section */
+        .networking-levels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .level-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .level-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .level-header {
+            background: var(--gradient-2);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .level-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .level-title {
+            font-size: 1.5rem;
+        }
+
+        .level-body {
+            padding: 1.5rem;
+        }
+
+        .level-body ul li {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .level-body ul li:last-child {
+            border-bottom: none;
+        }
+
+        .level-body ul li i {
+            margin-left: 0.7rem;
+            color: var(--success-color);
+        }
+
+        /* Hacking Section */
+        .hacking-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .hacking-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 5px solid var(--accent-color);
+        }
+
+        .hacking-card.ethical {
+            border-top-color: var(--success-color);
+        }
+
+        .hacking-card.malicious {
+            border-top-color: var(--danger-color);
+        }
+
+        .hacking-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hacking-header {
+            padding: 1.5rem;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+        }
+
+        .hacking-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-left: 1rem;
+        }
+
+        .hacking-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .hacking-body {
+            padding: 1.5rem;
+        }
+
+        .hacking-body p {
+            margin-bottom: 1.2rem;
+        }
+
+        .hacking-techniques {
+            margin-top: 1.5rem;
+        }
+
+        .technique-item {
+            padding: 0.8rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .technique-item i {
+            margin-left: 0.7rem;
+            color: var(--secondary-color);
+        }
+
+        /* Certifications Section */
+        .certification-levels {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .certification-track {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .track-header {
+            background: var(--gradient-3);
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .track-icon {
+            font-size: 2.5rem;
+            margin-left: 1.5rem;
+        }
+
+        .track-title {
+            font-size: 1.8rem;
+        }
+
+        .track-body {
+            padding: 2rem;
+        }
+
+        .certification-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .certification-card {
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            transition: var(--transition);
+            border-right: 4px solid var(--secondary-color);
+        }
+
+        .certification-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .certification-name {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 0.7rem;
+        }
+
+        .certification-org {
+            color: #666;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .certification-org i {
+            margin-left: 0.5rem;
+        }
+
+        .certification-desc {
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .certification-difficulty {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .difficulty {
+            display: flex;
+            align-items: center;
+        }
+
+        .difficulty-label {
+            margin-left: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .certification-cost {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .certification-link {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .certification-link:hover {
+            background: #2980b9;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 1.2rem 1rem;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-table th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* Footer - Enhanced */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 4rem 0 1.5rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.8rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+            font-size: 1.4rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary-color);
+        }
+
+        .footer-column ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--secondary-color);
+            padding-right: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        /* Animations - Extended */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive Design - Enhanced */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.7rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .section-title {
+                font-size: 2.4rem;
+            }
+            
+            .programming-categories {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-button {
+                width: 80%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                width: 100%;
+                background: var(--primary-color);
+                flex-direction: column;
+                text-align: center;
+                box-shadow: var(--shadow-lg);
+                padding: 1rem 0;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0;
+            }
+            
+            nav ul li a {
+                display: block;
+                padding: 1rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .detailed-explanation {
+                padding: 2rem;
+            }
+            
+            .explanation-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .explanation-icon {
+                margin-left: 0;
+                margin-bottom: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .category-card, .level-card, .hacking-card, .certification-card {
+                margin: 0 1rem;
+            }
+            
+            .detailed-explanation {
+                padding: 1.5rem;
+                margin: 0 1rem 2rem;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-column h3::after {
+                right: 50%;
+                transform: translateX(50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <div class="logo-text">
+                    <span>الدليل الشامل</span>
+                    <span class="logo-subtitle">للأمن السيبراني</span>
+                </div>
+            </div>
+            <nav>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="#programming"><i class="fas fa-code"></i> لغات البرمجة</a></li>
+                    <li><a href="#networking"><i class="fas fa-network-wired"></i> الشبكات</a></li>
+                    <li><a href="#hacking"><i class="fas fa-user-secret"></i> الاختراق</a></li>
+                    <li><a href="#certifications"><i class="fas fa-certificate"></i> الشهادات</a></li>
+                    <li><a href="#roadmap"><i class="fas fa-map-signs"></i> خارطة الطريق</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>الدليل الشامل للأمن السيبراني من الصفر للإحتراف</h1>
+            <p>أكبر مصدر عربي متكامل لتعلم الأمن السيبراني بتفصيل ممل يغطي جميع الجوانب التقنية والعملية والنظرية</p>
+            <div class="hero-buttons">
+                <a href="#programming" class="cta-button">
+                    ابدأ الرحلة الآن <i class="fas fa-arrow-left"></i>
+                </a>
+                <a href="#roadmap" class="cta-button secondary">
+                    خارطة الطريق <i class="fas fa-map-marked-alt"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programming Languages Section -->
+    <section id="programming" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">لغات البرمجة في الأمن السيبراني</h2>
+                <p class="section-subtitle">دليل مفصل وشامل لكل لغة برمجة تستخدم في مجال الأمن السيبراني وتطبيقاتها العملية</p>
+            </div>
+
+            <div class="programming-categories">
+                <!-- Category 1 -->
+                <div class="category-card fade-in">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fab fa-python"></i>
+                        </div>
+                        <h3 class="category-title">لغات البرمجة النصية</h3>
+                        <p class="category-description">الأكثر استخدامًا في الأتمتة والاختبارات الأمنية</p>
+                    </div>
+                    <div class="category-body">
+                        <div class="language-list">
+                            <div class="language-item">
+                                <div class="language-name">
+                                    <i class="fab fa-python"></i>
+                                    Python
+                                </div>
+                                <div class="language-difficulty">
+                                    <span class="difficulty-dot filled"></span>
+                                    <span class="difficulty-dot filled"></span>
+                                    <span class="difficulty-dot"></span>
+                                </div>
+                            </div>
+                            <div class="language-item">
+                                <div class="language-name">
+                                    <i class="fab fa-js-square"></i>
+                                    JavaScript
+                                </div>
+                                <div class="language-difficulty">
+                                    <span class="difficulty-dot filled"></span>
+                                    <span class="difficulty-dot filled"></span>
+                                    <span class="difficulty-dot filled"></span>
+                                </div>
+                            </div>
+                            <div class="language-item">
+                                <div class="language-name">
+                                    <i class="fas fa-terminal"></i>
+                                    Bash/Shell
+                                </div>
+                                <div class="language-difficulty">
+                                    <span class="difficulty-dot filled"></span>
+                                    <span class="difficulty-dot"></span>
+                                    <span class="difficulty-dot"></span>
+                                </div>
+                            </div>
+                            <div class="language-item">
+                                <div class="language-name">
+                                    <i class="fab fa-microsoft"></i>
+                                    PowerShell
+                                </div>
+                                <div class="language-difficulty">
+                                    <span class="difficulty-dot filled"></span>
+                                    <span class="difficulty-dot filled"></span>
+                                    <span class="difficulty-dot"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="use-cases">
+                            <div class="use-cases-title">
+                                <i class="fas fa-tasks"></i>
+                                مجالات الاستخدام
+                            </div>
+                            <div class="use-cases-list">
+                                <span class="use-case-tag">أتمتة المهام</span>
+                                <span class="use-case-tag">اختبار الاختراق</span>
+                                <span class="use-case-tag">تحليل البرمجيات الخبيثة</span>
+                                <span class="use-case-tag">معالجة البيانات</span>
+                                <span class="use-case-tag">التفاعل مع واجهات برمجة التطبيقات</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="category-card fade-in">
+                    <div class="category-header" style="background: var(--gradient-2);">
+                        <div class="category-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3 class="category-title">لغات البرمجة المنخفضة المستوى</h3>
+                        <p class="category-description">لتحليل الأنظمة والذاكرة والبرمجيات الخبيثة</p>
+                    </div>
+                    <div class="category-body">
+                        <div class="language-list">
+                            <div class="language-item">
+                                <div class="language-name">
+                                    <i class="fas fa-copyright"></i>
+                                    C / C++
+                                </div>
+                                <div class="language-difficulty">
+                                    <span class="difficulty-dot filled"></span>
+                                    <span class="difficulty-dot filled"></span>
+                                    <span class="difficulty-dot filled"></span>
+                                </div>
+                            </div>
+                            <div class="language-item">
+                                <div class="language-name">
+                                    <i class="fas fa-microchip"></i>
+                                    Assembly
+                                </div>
+                                <div class="language-difficulty">
+                                    <span class="difficulty-dot filled"></span>
+                                    <span class="difficulty-dot filled"></span>
+                                    <span class="difficulty-dot filled"></span>
+                                </div>
+                            </div>
+                            <div class="language-item">
+                                <div class="language-name">
+                                    <i class="fas fa-memory"></i>
+                                    Rust
+                                </div>
+                                <div class="language-difficulty">
+                                    <span class="difficulty-dot filled"></span>
+                                    <span class="difficulty-dot filled"></span>
+                                    <span class="difficulty-dot"></span>
+                                </div>
+                            </div>
+                            <div class="language-item">
+                                <div class="language-name">
+                                    <i class="fab fa-microsoft"></i>
+                                    C#
+                                </div>
+                                <div class="language-difficulty">
+                                    <span class="difficulty-dot filled"></span>
+                                    <span class="difficulty-dot filled"></span>
+                                    <span class="difficulty-dot"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="use-cases">
+                            <div class="use-cases-title">
+                                <i class="fas fa-tasks"></i>
+                                مجالات الاستخدام
+                            </div>
+                            <div class="use-cases-list">
+                                <span class="use-case-tag">تحليل البرمجيات الخبيثة</span>
+                                <span class="use-case-tag">هندسة العكس</span>
+                                <span class="use-case-tag">استغلال الثغرات</span>
+                                <span class="use-case-tag">تطوير أدوات الأمن</span>
+                                <span class="use-case-tag">تحليل الذاكرة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="category-card fade-in">
+                    <div class="category-header" style="background: var(--gradient-3);">
+                        <div class="category-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3 class="category-title">لغات قواعد البيانات والويب</h3>
+                        <p class="category-description">لأمن التطبيقات والويب وقواعد البيانات</p>
+                    </div>
+                    <div class="category-body">
+                        <div class="language-list">
+                            <div class="language-item">
+                                <div class="language-name">
+                                    <i class="fas fa-database"></i>
+                                    SQL
+                                </div>
+                                <div class="language-difficulty">
+                                    <span class="difficulty-dot filled"></span>
+                                    <span class="difficulty-dot"></span>
+                                    <span class="difficulty-dot"></span>
+                                </div>
+                            </div>
+                            <div class="language-item">
+                                <div class="language-name">
+                                    <i class="fab fa-php"></i>
+                                    PHP
+                                </div>
+                                <div class="language-difficulty">
+                                    <span class="difficulty-dot filled"></span>
+                                    <span class="difficulty-dot filled"></span>
+                                    <span class="difficulty-dot"></span>
+                                </div>
+                            </div>
+                            <div class="language-item">
+                                <div class="language-name">
+                                    <i class="fab fa-html5"></i>
+                                    HTML/CSS
+                                </div>
+                                <div class="language-difficulty">
+                                    <span class="difficulty-dot filled"></span>
+                                    <span class="difficulty-dot"></span>
+                                    <span class="difficulty-dot"></span>
+                                </div>
+                            </div>
+                            <div class="language-item">
+                                <div class="language-name">
+                                    <i class="fab fa-java"></i>
+                                    Java
+                                </div>
+                                <div class="language-difficulty">
+                                    <span class="difficulty-dot filled"></span>
+                                    <span class="difficulty-dot filled"></span>
+                                    <span class="difficulty-dot filled"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="use-cases">
+                            <div class="use-cases-title">
+                                <i class="fas fa-tasks"></i>
+                                مجالات الاستخدام
+                            </div>
+                            <div class="use-cases-list">
+                                <span class="use-case-tag">أمن تطبيقات الويب</span>
+                                <span class="use-case-tag">اختبار SQL Injection</span>
+                                <span class="use-case-tag">تحليل الثغرات</span>
+                                <span class="use-case-tag">تطوير تطبيقات آمنة</span>
+                                <span class="use-case-tag">فحص قواعد البيانات</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Explanation -->
+            <div class="detailed-explanation fade-in">
+                <div class="explanation-header">
+                    <div class="explanation-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h2 class="explanation-title">شرح مفصل للغات البرمجة واستخداماتها في الأمن السيبراني</h2>
+                </div>
+                <div class="explanation-content">
+                    <h3>لغات البرمجة النصية (Scripting Languages)</h3>
+                    <p>تعتبر لغات البرمجة النصية العمود الفقري للأمن السيبراني الحديث بسبب مرونتها وسهولة استخدامها في أتمتة المهام المتكررة وتطوير أدوات الأمن.</p>
+                    
+                    <h4>Python</h4>
+                    <p>بايثون هي اللغة الأكثر شعبية في مجال الأمن السيبراني بسبب:</p>
+                    <ul>
+                        <li>سهولة التعلم والاستخدام مع تركيب بسيط وواضح</li>
+                        <li>توفر آلاف المكتبات المتخصصة في الأمن السيبراني مثل Scapy, Requests, BeautifulSoup</li>
+                        <li>القدرة على أتمتة几乎所有 المهام الأمنية</li>
+                        <li>استخدامها في تطوير أدوات الاختراق الأخلاقي الشهيرة</li>
+                        <li>القدرة على интеграتها مع لغات أخرى وأنظمة مختلفة</li>
+                    </ul>
+                    
+                    <h4>JavaScript</h4>
+                    <p>تستخدم JavaScript بشكل رئيسي في:</p>
+                    <ul>
+                        <li>تحليل وتفكيك تطبيقات الويب الحديثة</li>
+                        <li>فحص ثغرات XSS (Cross-Site Scripting)</li>
+                        <li>تطوير إضافات للمتصفحات لأغراض أمنية</li>
+                        <li>تحليل تطبيقات Node.js</li>
+                        <li>فهم وتطوير هجمات Client-Side</li>
+                    </ul>
+                    
+                    <h3>لغات البرمجة المنخفضة المستوى (Low-Level Languages)</h3>
+                    <p>هذه اللغات ضرورية لفهم كيفية عمل الأنظمة على مستوى العمق وتستخدم في:</p>
+                    
+                    <h4>C / C++</h4>
+                    <p>تعتبر هذه اللغات أساسية في:</p>
+                    <ul>
+                        <li>هندسة العكس (Reverse Engineering) للبرمجيات</li>
+                        <li>تحليل البرمجيات الخبيثة (Malware Analysis)</li>
+                        <li>تطوير استغلال الثغرات (Exploit Development)</li>
+                        <li>فهم وإدارة الذاكرة وأنظمة التشغيل</li>
+                        <li>تطوير أنظمة الأمن الأساسية</li>
+                    </ul>
+                    
+                    <h4>لغة Assembly</h4>
+                    <p>رغم صعوبتها، إلا أن Assembly ضرورية ل:</p>
+                    <ul>
+                        <li>فهم كيفية تنفيذ البرامج على مستوى المعالج</li>
+                        <li>تحليل البرمجيات الخبيثة المعقدة</li>
+                        <li>هندسة العكس المتقدمة</li>
+                        <li>تطوير exploits معقدة</li>
+                        <li>عملية debugging على مستوى منخفض</li>
+                    </ul>
+                    
+                    <h3>لغات قواعد البيانات والويب</h3>
+                    <p>هذه اللغات تركز على حماية البيانات والتطبيقات:</p>
+                    
+                    <h4>SQL</h4>
+                    <p>معرفة SQL أساسية لأي مختص أمني بسبب:</p>
+                    <ul>
+                        <li>فهم واستغلال ومنع هجمات SQL Injection</li>
+                        <li>فحص أمان قواعد البيانات</li>
+                        <li>تحليل وتدقيق بيانات السجلات الأمنية</li>
+                        <li>فهم كيفية تخزين واسترجاع البيانات الحساسة</li>
+                    </ul>
+                    
+                    <h4>PHP</h4>
+                    <p>تستخدم PHP في:</p>
+                    <ul>
+                        <li>فحص وتأمين تطبيقات الويب</li>
+                        <li>تحليل ثغرات تطبيقات PHP</li>
+                        <li>فهم هجمات Remote File Inclusion</li>
+                        <li>تطوير وتأمين تطبيقات الويب</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Networking Section -->
+    <section id="networking" class="section-padding" style="background-color: #f8f9fa;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">شبكات الحاسوب والأمن الشبكي</h2>
+                <p class="section-subtitle">فهم شامل لطبقات الشبكات، البروتوكولات، وأساليب تأمين البنية التحتية للشبكات</p>
+            </div>
+
+            <div class="detailed-explanation fade-in">
+                <div class="explanation-header">
+                    <div class="explanation-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h2 class="explanation-title">نموذج OSI: الأساس لفهم الشبكات</h2>
+                </div>
+                <div class="explanation-content">
+                    <p>نموذج OSI (Open Systems Interconnection) هو نموذج نظري يقسم عملية الاتصال في الشبكات إلى 7 طبقات، كل طبقة مسؤولة عن وظيفة محددة.</p>
+                    
+                    <h3>الطبقات السبع لنموذج OSI</h3>
+                    
+                    <h4>الطبقة 1: الطبقة الفيزيائية (Physical Layer)</h4>
+                    <p>هي أدنى طبقة في النموذج وتهتم ب:</p>
+                    <ul>
+                        <li>نقل البيانات الخام عبر الوسيط المادي (كابلات، موجات لاسلكية)</li>
+                        <li>تحديد الخصائص الكهربائية والميكانيكية للاتصال</li>
+                        <li>تحويل البيانات إلى إشارات كهربائية، ضوئية، أو لاسلكية</li>
+                        <li>معدلات نقل البيانات والتوقيت</li>
+                    </ul>
+                    
+                    <h4>الطبقة 2: طبقة ربط البيانات (Data Link Layer)</h4>
+                    <p>تتولى هذه الطبقة:</p>
+                    <ul>
+                        <li>تأسيس، صيانة، وإنهاء الاتصال بين الأجهزة المتصلة مباشرة</li>
+                        <li>اكتشاف وتصحيح الأخطاء في نقل البيانات</li>
+                        <li>التحكم في تدفق البيانات (Flow Control)</li>
+                        <li>عنونة MAC Address للأجهزة</li>
+                        <li>بروتوكولات: Ethernet, PPP, Switch Protocols</li>
+                    </ul>
+                    
+                    <h4>الطبقة 3: طبقة الشبكة (Network Layer)</h4>
+                    <p>هي المسؤولة عن:</p>
+                    <ul>
+                        <li>توجيه البيانات عبر الشبكات المختلفة (Routing)</li>
+                        <li>عنونة IP Address</li>
+                        <li>تقسيم البيانات إلى حزم (Packets)</li>
+                        <li>إدارة الازدحام في الشبكة</li>
+                        <li>بروتوكولات: IP, ICMP, IPSec, Routers</li>
+                    </ul>
+                    
+                    <h4>الطبقة 4: طبقة النقل (Transport Layer)</h4>
+                    <p>تضمن هذه الطبقة:</p>
+                    <ul>
+                        <li>نقل البيانات بشكل موثوق بين المضيفين</li>
+                        <li>التحكم في تدفق البيانات ومنع فقدانها</li>
+                        <li>إعادة ترتيب الحزم الواصلة</li>
+                        <li>بروتوكولات: TCP (موثوق), UDP (غير موثوق)</li>
+                        <li>إدارة المنافذ (Ports)</li>
+                    </ul>
+                    
+                    <h4>الطبقة 5: طبقة الجلسة (Session Layer)</h4>
+                    <p>تتحكم هذه الطبقة في:</p>
+                    <ul>
+                        <li>إدارة جلسات الاتصال بين التطبيقات</li>
+                        <li>تأسيس، صيانة، وإنهاء الجلسات</li>
+                        <li>مزامنة الحوار بين التطبيقات</li>
+                        <li>استئناف الجلسات بعد انقطاعها</li>
+                    </ul>
+                    
+                    <h4>الطبقة 6: طبقة العرض (Presentation Layer)</h4>
+                    <p>تتولى هذه الطبقة:</p>
+                    <ul>
+                        <li>ترجمة وتنسيق البيانات بين التطبيقات</li>
+                        <li>ضغط وفك ضغط البيانات</li>
+                        <li>تشفير وفك تشفير البيانات</li>
+                        <li>تحويل تنسيقات البيانات المختلفة</li>
+                    </ul>
+                    
+                    <h4>الطبقة 7: طبقة التطبيقات (Application Layer)</h4>
+                    <p>هي أقرب طبقة للمستخدم وتوفر:</p>
+                    <ul>
+                        <li>واجهة للمستخدم للوصول إلى خدمات الشبكة</li>
+                        <li>خدمات الشبكة مثل البريد الإلكتروني، نقل الملفات</li>
+                        <li>بروتوكولات: HTTP, HTTPS, FTP, SMTP, DNS</li>
+                        <li>التفاعل المباشر مع التطبيقات البرمجية</li>
+                    </ul>
+                    
+                    <h3>مقارنة بين نموذج OSI ونموذج TCP/IP</h3>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>نموذج OSI (7 طبقات)</th>
+                                <th>نموذج TCP/IP (4 طبقات)</th>
+                                <th>الوظيفة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>التطبيقات، العرض، الجلسة</td>
+                                <td>التطبيقات</td>
+                                <td>واجهة المستخدم، تنسيق البيانات، إدارة الجلسات</td>
+                            </tr>
+                            <tr>
+                                <td>النقل</td>
+                                <td>النقل</td>
+                                <td>نقل البيانات الموثوق، إدارة المنافذ</td>
+                            </tr>
+                            <tr>
+                                <td>الشبكة</td>
+                                <td>الإنترنت</td>
+                                <td>التوجيه، العنونة المنطقية</td>
+                            </tr>
+                            <tr>
+                                <td>ربط البيانات، الفيزيائية</td>
+                                <td>الوصول للشبكة</td>
+                                <td>عنونة فيزيائية، نقل البيانات عبر الوسيط</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="networking-levels">
+                <div class="level-card fade-in">
+                    <div class="level-header">
+                        <div class="level-number">01</div>
+                        <div class="level-title">أمن الشبكات الأساسي</div>
+                    </div>
+                    <div class="level-body">
+                        <ul>
+                            <li><i class="fas fa-check"></i> جدران الحماية (Firewalls)</li>
+                            <li><i class="fas fa-check"></i> أنظمة كشف التسلل (IDS)</li>
+                            <li><i class="fas fa-check"></i> أنظمة منع التسلل (IPS)</li>
+                            <li><i class="fas fa-check"></i> الشبكات الخاصة الافتراضية (VPN)</li>
+                            <li><i class="fas fa-check"></i> أمن نقاط النهاية</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="level-card fade-in">
+                    <div class="level-header">
+                        <div class="level-number">02</div>
+                        <div class="level-title">أمن الشبكات المتقدم</div>
+                    </div>
+                    <div class="level-body">
+                        <ul>
+                            <li><i class="fas fa-check"></i> تقسيم الشبكات (Network Segmentation)</li>
+                            <li><i class="fas fa-check"></i> أمن الشبكات اللاسلكية</li>
+                            <li><i class="fas fa-check"></i> أمن السحابة (Cloud Security)</li>
+                            <li><i class="fas fa-check"></i> مراقبة وتحليل حركة الشبكة</li>
+                            <li><i class="fas fa-check"></i> إدارة الهوية والوصول (IAM)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="level-card fade-in">
+                    <div class="level-header">
+                        <div class="level-number">03</div>
+                        <div class="level-title">أمن الشبكات التشغيلي</div>
+                    </div>
+                    <div class="level-body">
+                        <ul>
+                            <li><i class="fas fa-check"></i> استجابة الحوادث (Incident Response)</li>
+                            <li><i class="fas fa-check"></i> إدارة الثغرات الأمنية</li>
+                            <li><i class="fas fa-check"></i> اختبار الاختراق للشبكات</li>
+                            <li><i class="fas fa-check"></i> أمن IoT والأجهزة الذكية</li>
+                            <li><i class="fas fa-check"></i> أمن الشبكات الصناعية (ICS/SCADA)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hacking Section -->
+    <section id="hacking" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">الاختراق الأخلاقي والهجمات الإلكترونية</h2>
+                <p class="section-subtitle">فهم شامل لأنواع الاختراق، التقنيات، والأدوات المستخدمة في الأمن السيبراني</p>
+            </div>
+
+            <div class="hacking-types">
+                <div class="hacking-card ethical fade-in">
+                    <div class="hacking-header">
+                        <div class="hacking-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <h3 class="hacking-title">الاختراق الأخلاقي</h3>
+                    </div>
+                    <div class="hacking-body">
+                        <p>الاختراق الأخلاقي هو عملية محاكاة هجمات حقيقية على الأنظمة والشبكات بغرض اكتشاف الثغرات الأمنية وتصحيحها قبل أن يستغلها مخترقون ضارون.</p>
+                        
+                        <div class="hacking-techniques">
+                            <div class="technique-item">
+                                <i class="fas fa-fingerprint"></i>
+                                جمع المعلومات (Reconnaissance)
+                            </div>
+                            <div class="technique-item">
+                                <i class="fas fa-scan"></i>
+                                المسح الضوئي (Scanning)
+                            </div>
+                            <div class="technique-item">
+                                <i class="fas fa-door-open"></i>
+                                الوصول (Gaining Access)
+                            </div>
+                            <div class="technique-item">
+                                <i class="fas fa-user-check"></i>
+                                الحفاظ على الوصول (Maintaining Access)
+                            </div>
+                            <div class="technique-item">
+                                <i class="fas fa-eraser"></i>
+                                إزالة الآثار (Clearing Tracks)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hacking-card malicious fade-in">
+                    <div class="hacking-header">
+                        <div class="hacking-icon">
+                            <i class="fas fa-skull-crossbones"></i>
+                        </div>
+                        <h3 class="hacking-title">الاختراق الضار</h3>
+                    </div>
+                    <div class="hacking-body">
+                        <p>الاختراق الضار هو الوصول غير المصرح به إلى الأنظمة والشبكات بغرض سرقة البيانات، التخريب، أو تحقيق مكاسب مالية.</p>
+                        
+                        <div class="hacking-techniques">
+                            <div class="technique-item">
+                                <i class="fas fa-fish"></i>
+                                التصيد (Phishing)
+                            </div>
+                            <div class="technique-item">
+                                <i class="fas fa-virus"></i>
+                                البرمجيات الخبيثة (Malware)
+                            </div>
+                            <div class="technique-item">
+                                <i class="fas fa-user-lock"></i>
+                                هجمات كلمة المرور
+                            </div>
+                            <div class="technique-item">
+                                <i class="fas fa-network-wired"></i>
+                                هجمات DDoS
+                            </div>
+                            <div class="technique-item">
+                                <i class="fas fa-male"></i>
+                                الهندسة الاجتماعية
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detailed-explanation fade-in mt-4">
+                <div class="explanation-header">
+                    <div class="explanation-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h2 class="explanation-title">أدوات الاختراق الأخلاقي الشائعة</h2>
+                </div>
+                <div class="explanation-content">
+                    <h3>أدوات جمع المعلومات والاستطلاع</h3>
+                    <ul>
+                        <li><strong>Nmap:</strong> أداة مسح الشبكات لاكتشاف المضيفين والخدمات</li>
+                        <li><strong>Maltego:</strong> أداة لجمع المعلومات وتحليل العلاقات</li>
+                        <li><strong>theHarvester:</strong> لجمع البريد الإلكتروني، النطاقات الفرعية، etc.</li>
+                        <li><strong>Shodan:</strong> محرك بحث للأجهزة المتصلة بالإنترنت</li>
+                    </ul>
+                    
+                    <h3>أدوات تحليل الثغرات</h3>
+                    <ul>
+                        <li><strong>Nessus:</strong> ماسح ضوئي للثغرات الأمنية</li>
+                        <li><strong>OpenVAS:</strong> أداة مفتوحة المصدر لفحص الثغرات</li>
+                        <li><strong>Nexpose:</strong> حل متكامل لإدارة الثغرات</li>
+                    </ul>
+                    
+                    <h3>أدوات اختبار اختراق التطبيقات</h3>
+                    <ul>
+                        <li><strong>Burp Suite:</strong> مجموعة أدوات لاختبار أمن تطبيقات الويب</li>
+                        <li><strong>OWASP ZAP:</strong> أداة فحص أمن التطبيقات مفتوحة المصدر</li>
+                        <li><strong>SQLmap:</strong> أداة أتمتة اكتشاف واستغلال ثغرات SQL Injection</li>
+                    </ul>
+                    
+                    <h3>أدوات اختبار اختراق الشبكات اللاسلكية</h3>
+                    <ul>
+                        <li><strong>Aircrack-ng:</strong> مجموعة أدوات لأمن الشبكات اللاسلكية</li>
+                        <li><strong>Kismet:</strong> نظام كشف الشبكات اللاسلكية</li>
+                        <li><strong>Wifite:</strong> أداة أتمتة لاختبار أمن الشبكات اللاسلكية</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="section-padding" style="background-color: #f8f9fa;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">الشهادات الأكاديمية والمهنية</h2>
+                <p class="section-subtitle">دليل شامل للشهادات المعتمدة في مجال الأمن السيبراني من المبتدئ إلى المحترف</p>
+            </div>
+
+            <div class="certification-levels">
+                <!-- Beginner Track -->
+                <div class="certification-track fade-in">
+                    <div class="track-header">
+                        <div class="track-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h2 class="track-title">مسار المبتدئين</h2>
+                    </div>
+                    <div class="track-body">
+                        <div class="certification-list">
+                            <div class="certification-card">
+                                <h3 class="certification-name">CompTIA Security+</h3>
+                                <div class="certification-org">
+                                    <i class="fas fa-university"></i>
+                                    CompTIA
+                                </div>
+                                <p class="certification-desc">شهادة أساسية تغطي مفاهيم الأمن السيبراني الأساسية، التشفير، إدارة الهوية، وأمن الشبكات.</p>
+                                <div class="certification-difficulty">
+                                    <div class="difficulty">
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot"></span>
+                                        <span class="difficulty-dot"></span>
+                                        <span class="difficulty-dot"></span>
+                                        <span class="difficulty-dot"></span>
+                                        <span class="difficulty-label">مبتدئ</span>
+                                    </div>
+                                    <div class="certification-cost">$370</div>
+                                </div>
+                                <a href="#" class="certification-link">المزيد من المعلومات</a>
+                            </div>
+                            
+                            <div class="certification-card">
+                                <h3 class="certification-name">CEH (Certified Ethical Hacker)</h3>
+                                <div class="certification-org">
+                                    <i class="fas fa-university"></i>
+                                    EC-Council
+                                </div>
+                                <p class="certification-desc">تركز على تقنيات الاختراق الأخلاقي وأدواته، وتعتبر مدخلاً جيداً لمجال الاختراق الأخلاقي.</p>
+                                <div class="certification-difficulty">
+                                    <div class="difficulty">
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot"></span>
+                                        <span class="difficulty-dot"></span>
+                                        <span class="difficulty-dot"></span>
+                                        <span class="difficulty-label">مبتدئ - متوسط</span>
+                                    </div>
+                                    <div class="certification-cost">$1,199</div>
+                                </div>
+                                <a href="#" class="certification-link">المزيد من المعلومات</a>
+                            </div>
+                            
+                            <div class="certification-card">
+                                <h3 class="certification-name">CISSP Associate</h3>
+                                <div class="certification-org">
+                                    <i class="fas fa-university"></i>
+                                    (ISC)²
+                                </div>
+                                <p class="certification-desc">نسخة مبتدئة من شهادة CISSP للمحترفين الذين لا يمتلكون الخبرة الكافية بعد.</p>
+                                <div class="certification-difficulty">
+                                    <div class="difficulty">
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot"></span>
+                                        <span class="difficulty-dot"></span>
+                                        <span class="difficulty-dot"></span>
+                                        <span class="difficulty-label">مبتدئ - متوسط</span>
+                                    </div>
+                                    <div class="certification-cost">$599</div>
+                                </div>
+                                <a href="#" class="certification-link">المزيد من المعلومات</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Intermediate Track -->
+                <div class="certification-track fade-in">
+                    <div class="track-header" style="background: var(--gradient-2);">
+                        <div class="track-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h2 class="track-title">مسار المتوسطين</h2>
+                    </div>
+                    <div class="track-body">
+                        <div class="certification-list">
+                            <div class="certification-card">
+                                <h3 class="certification-name">CISSP</h3>
+                                <div class="certification-org">
+                                    <i class="fas fa-university"></i>
+                                    (ISC)²
+                                </div>
+                                <p class="certification-desc">شهادة معتمدة لمحترفي أمن المعلومات مع خبرة لا تقل عن 5 سنوات، تغطي 8 مجالات لأمن المعلومات.</p>
+                                <div class="certification-difficulty">
+                                    <div class="difficulty">
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot"></span>
+                                        <span class="difficulty-label">متقدم</span>
+                                    </div>
+                                    <div class="certification-cost">$749</div>
+                                </div>
+                                <a href="#" class="certification-link">المزيد من المعلومات</a>
+                            </div>
+                            
+                            <div class="certification-card">
+                                <h3 class="certification-name">CISM</h3>
+                                <div class="certification-org">
+                                    <i class="fas fa-university"></i>
+                                    ISACA
+                                </div>
+                                <p class="certification-desc">تركز على إدارة أمن المعلومات للمحترفين الذين يديرون برامج أمن المعلومات.</p>
+                                <div class="certification-difficulty">
+                                    <div class="difficulty">
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot"></span>
+                                        <span class="difficulty-label">متقدم</span>
+                                    </div>
+                                    <div class="certification-cost">$760</div>
+                                </div>
+                                <a href="#" class="certification-link">المزيد من المعلومات</a>
+                            </div>
+                            
+                            <div class="certification-card">
+                                <h3 class="certification-name">OSCP</h3>
+                                <div class="certification-org">
+                                    <i class="fas fa-university"></i>
+                                    Offensive Security
+                                </div>
+                                <p class="certification-desc">شهادة عملية تركز على اختبار الاختراق وتتطلب اجتياز اختبار عملي لمدة 24 ساعة.</p>
+                                <div class="certification-difficulty">
+                                    <div class="difficulty">
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot"></span>
+                                        <span class="difficulty-label">متقدم</span>
+                                    </div>
+                                    <div class="certification-cost">$1,499</div>
+                                </div>
+                                <a href="#" class="certification-link">المزيد من المعلومات</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Advanced Track -->
+                <div class="certification-track fade-in">
+                    <div class="track-header" style="background: var(--gradient-3);">
+                        <div class="track-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h2 class="track-title">مسار الخبراء</h2>
+                    </div>
+                    <div class="track-body">
+                        <div class="certification-list">
+                            <div class="certification-card">
+                                <h3 class="certification-name">CISSP-ISSAP</h3>
+                                <div class="certification-org">
+                                    <i class="fas fa-university"></i>
+                                    (ISC)²
+                                </div>
+                                <p class="certification-desc">تخصص في هندسة أنظمة الأمن للمحترفين الحاصلين على CISSP ويرغبون في التخصص.</p>
+                                <div class="certification-difficulty">
+                                    <div class="difficulty">
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-label">خبير</span>
+                                    </div>
+                                    <div class="certification-cost">$599</div>
+                                </div>
+                                <a href="#" class="certification-link">المزيد من المعلومات</a>
+                            </div>
+                            
+                            <div class="certification-card">
+                                <h3 class="certification-name">GIAC GSE</h3>
+                                <div class="certification-org">
+                                    <i class="fas fa-university"></i>
+                                    SANS
+                                </div>
+                                <p class="certification-desc">أعلى شهادة من GIAC وتتطلب اجتياز اختبارين عمليين ونظري وتعتبر من أصعب الشهادات.</p>
+                                <div class="certification-difficulty">
+                                    <div class="difficulty">
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-label">خبير</span>
+                                    </div>
+                                    <div class="certification-cost">$1,899</div>
+                                </div>
+                                <a href="#" class="certification-link">المزيد من المعلومات</a>
+                            </div>
+                            
+                            <div class="certification-card">
+                                <h3 class="certification-name">CRTCC</h3>
+                                <div class="certification-org">
+                                    <i class="fas fa-university"></i>
+                                    TCM Security
+                                </div>
+                                <p class="certification-desc">شهادة متقدمة في الاستجابة للحوادث والتحقيق في الجرائم الإلكترونية.</p>
+                                <div class="certification-difficulty">
+                                    <div class="difficulty">
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot filled"></span>
+                                        <span class="difficulty-dot"></span>
+                                        <span class="difficulty-label">متقدم - خبير</span>
+                                    </div>
+                                    <div class="certification-cost">$400</div>
+                                </div>
+                                <a href="#" class="certification-link">المزيد من المعلومات</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section id="roadmap" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">خارطة الطريق الشاملة</h2>
+                <p class="section-subtitle">مسار تعلم منظم من الصفر حتى الاحتراف في مجال الأمن السيبراني</p>
+            </div>
+
+            <div class="detailed-explanation fade-in">
+                <div class="explanation-header">
+                    <div class="explanation-icon">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <h2 class="explanation-title">خارطة الطريق التفصيلية لتعلم الأمن السيبراني</h2>
+                </div>
+                <div class="explanation-content">
+                    <h3>المرحلة 1: الأساسيات (3-6 أشهر)</h3>
+                    <p>هذه المرحلة ضرورية لأي مبتدئ وتركز على بناء الأساس القوي:</p>
+                    
+                    <h4>أساسيات الحاسوب والشبكات</h4>
+                    <ul>
+                        <li>فهم مكونات الحاسوب وأنظمة التشغيل (Windows, Linux)</li>
+                        <li>أساسيات الشبكات ومفاهيم IP Addressing, Subnetting</li>
+                        <li>بروتوكولات الشبكات الأساسية (TCP/IP, DNS, HTTP/HTTPS)</li>
+                        <li>مقدمة في أمن المعلومات والمفاهيم الأساسية</li>
+                    </ul>
+                    
+                    <h4>أساسيات البرمجة</h4>
+                    <ul>
+                        <li>تعلم لغة Python للمبتدئين (التركيب، هياكل البيانات، الدوال)</li>
+                        <li>أساسيات HTML, CSS, JavaScript لفهم تطبيقات الويب</li>
+                        <li>مقدمة في قواعد البيانات و لغة SQL</li>
+                        <li>أساسيات سطر الأوامر في Linux و Windows</li>
+                    </ul>
+                    
+                    <h3>المرحلة 2: المتوسطة (6-12 شهر)</h3>
+                    <p>التركيز على التخصص وبناء المهارات التقنية المتقدمة:</p>
+                    
+                    <h4>أمن الشبكات</h4>
+                    <ul>
+                        <li>التعمق في بروتوكولات الشبكات وتحليل الحزم</li>
+                        <li>جدران الحماية، أنظمة كشف ومنع التسلل</li>
+                        <li>الشبكات الخاصة الافتراضية (VPN) والتشفير</li>
+                        <li>أمن الشبكات اللاسلكية</li>
+                    </ul>
+                    
+                    <h4>أمن التطبيقات والويب</h4>
+                    <ul>
+                        <li>ثغرات OWASP Top 10 وتطبيقها</li>
+                        <li>أدوات اختبار اختراق تطبيقات الويب</li>
+                        <li>تأمين تطبيقات الويب والخدمات</li>
+                        <li>اختبار الاختراق للتطبيقات</li>
+                    </ul>
+                    
+                    <h4>أنظمة التشغيل والأمن</h4>
+                    <ul>
+                        <li>إدارة وتأمين أنظمة Linux</li>
+                        <li>إدارة وتأمين أنظمة Windows Server</li>
+                        <li>مراقبة السجلات الأمنية وتحليلها</li>
+                        <li>إدارة الهوية والوصول (IAM)</li>
+                    </ul>
+                    
+                    <h3>المرحلة 3: المتقدمة (12-18 شهر)</h3>
+                    <p>التخصص في مجالات محددة وبناء الخبرة العملية:</p>
+                    
+                    <h4>اختبار الاختراق المتقدم</h4>
+                    <ul>
+                        <li>اختبار اختراق الشبكات الداخلية والخارجية</li>
+                        <li>هندسة العكس للبرمجيات</li>
+                        <li>تحليل البرمجيات الخبيثة</li>
+                        <li>تطوير exploits واستغلال الثغرات</li>
+                    </ul>
+                    
+                    <h4>الدفاع السيبراني</h4>
+                    <ul>
+                        <li>مراكز عمليات الأمن (SOC)</li>
+                        <li>التحقيق في الحوادث والاستجابة لها</li>
+                        <li>التحليل الجنائي الرقمي</li>
+                        <li>التهديدات المتقدمة المستمرة (APT)</li>
+                    </ul>
+                    
+                    <h4>التخصصات الدقيقة</h4>
+                    <ul>
+                        <li>أمن السحابة (Cloud Security)</li>
+                        <li>أمن إنترنت الأشياء (IoT Security)</li>
+                        <li>أمن التطبيقات النقالة</li>
+                        <li>الأمن التشغيلي (DevSecOps)</li>
+                    </ul>
+                    
+                    <h3>المرحلة 4: الاحتراف (18+ شهر)</h3>
+                    <p>الوصول إلى مستوى الخبرة والقيادة في المجال:</p>
+                    
+                    <h4>الشهادات المتقدمة</h4>
+                    <ul>
+                        <li>شهادات CISSP, CISM, CEH</li>
+                        <li>شهادات SANS GIAC المتخصصة</li>
+                        <li>شهادات أمن السحابة المتقدمة</li>
+                    </ul>
+                    
+                    <h4>المهارات القيادية</h4>
+                    <ul>
+                        <li>إدارة برامج الأمن السيبراني</li>
+                        <li>تطوير استراتيجيات الأمن</li>
+                        <li>إدارة المخاطر والامتثال</li>
+                        <li>القوانين واللوائح ذات الصلة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>عن الدليل الشامل</h3>
+                    <p>أكبر مصدر عربي متكامل لتعلم الأمن السيبراني من الصفر حتى الاحتراف. نقدم محتوى تعليمي عالي الجودة يشمل جميع الجوانب النظرية والعملية.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>أقسام الموقع</h3>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#programming">لغات البرمجة</a></li>
+                        <li><a href="#networking">شبكات الحاسوب</a></li>
+                        <li><a href="#hacking">الاختراق الأخلاقي</a></li>
+                        <li><a href="#certifications">الشهادات</a></li>
+                        <li><a href="#roadmap">خارطة الطريق</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>المصادر التعليمية</h3>
+                    <ul>
+                        <li><a href="#">الدورات المجانية</a></li>
+                        <li><a href="#">الكتب الإلكترونية</a></li>
+                        <li><a href="#">أدوات الأمن السيبراني</a></li>
+                        <li><a href="#">الشهادات المعتمدة</a></li>
+                        <li><a href="#">مجتمعات التعلم</a></li>
+                        <li><a href="#">أخبار الأمن السيبراني</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>اتصل بنا</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@cybersecurity-guide.com</li>
+                        <li><i class="fas fa-phone"></i> +966 500 123 456</li>
+                        <li><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2023 الدليل الشامل للأمن السيبراني. جميع الحقوق محفوظة. | تم التطوير بدقة عالية لتقديم أفضل تجربة تعلم</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('active');
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('nav ul').classList.remove('active');
+                }
+            });
+        });
+
+        // Fade in elements on scroll
+        function checkFadeIn() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = "1";
+                    element.style.transform = "translateY(0)";
+                }
+            });
+        }
+
+        // Initialize everything when page loads
+        window.addEventListener('load', function() {
+            // Set initial state for fade-in elements
+            document.querySelectorAll('.fade-in').forEach(el => {
+                el.style.opacity = "0";
+                el.style.transform = "translateY(30px)";
+                el.style.transition = "opacity 0.8s ease, transform 0.8s ease";
+            });
+            
+            // Initial check for elements in viewport
+            checkFadeIn();
+        });
+
+        window.addEventListener('scroll', checkFadeIn);
+
+        // Add interactive functionality to certification cards
+        document.querySelectorAll('.certification-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+                this.style.boxShadow = '0 15px 30px rgba(0, 0, 0, 0.15)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+            });
+        });
+
+        // Add year to copyright
+        document.querySelector('.copyright p').innerHTML = `© ${new Date().getFullYear()} الدليل الشامل للأمن السيبراني. جميع الحقوق محفوظة. | تم التطوير بدقة عالية لتقديم أفضل تجربة تعلم`;
+
+        // Add loading animation
+        window.addEventListener('load', function() {
+            document.body.classList.add('loaded');
+        });
+    </script>
+</body>
+</html>
